@@ -1,0 +1,35 @@
+{
+  "name": "clipchat-backend",
+  "version": "1.0.0",
+  "description": "Backend API server for ClipChat – an AI-powered YouTube video assistant",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "echo 'No build step required'"
+  },
+  "keywords": ["youtube", "ai", "chatbot", "langchain", "pinecone", "openai"],
+  "author": "Advait Kalpande <advaitkalpande926@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/community": "^0.3.53",
+    "@langchain/core": "^0.3.71",
+    "@langchain/openai": "^0.6.8",
+    "@langchain/pinecone": "^0.2.0",
+    "@pinecone-database/pinecone": "^5.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "langchain": "^0.3.30",
+    "morgan": "^1.10.1",
+    "youtube-transcript": "^1.0.6",
+    "youtube-transcript-plus": "^1.0.4",
+    "youtubei.js": "^15.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
