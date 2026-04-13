@@ -156,3 +156,21 @@ router.delete("/video/:videoId", async (req, res) => {
 });
 
 export default router;
+
+/**
+ * GET /api/chat/stats
+ * Returns aggregate stats about indexed videos.
+ */
+router.get("/stats", async (_req, res) => {
+  try {
+    const videos = await vectorStoreService.listIndexedVideos();
+    return res.status(200).json({
+      indexedVideoCount: videos.length,
+      videoIds: videos,
+      generatedAt: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.error("[ClipChat] stats error:", err);
+    return res.status(500).json({ error: "Could not retrieve stats." });
+  }
+});

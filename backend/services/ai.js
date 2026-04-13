@@ -70,3 +70,14 @@ export class AIService {
     return response.content;
   }
 }
+
+
+/**
+ * Returns a rough token estimate for a transcript string.
+ * Useful for logging and debugging chunk sizes.
+ * @param {string} text
+ * @returns {number}
+ */
+export function estimateTokens(text) {
+  return Math.ceil(text.split(/\s+/).length * 1.3);
+}
